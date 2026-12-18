@@ -1,0 +1,95 @@
+/* File: assets/style.css — one style sheet for every page */
+:root {
+  --text: #2d3339;
+  --muted: #5f6b76;
+  --line: #e3e7ea;
+  --accent: #0F766E;
+  --accent-soft: #e8f3f2;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--accent); }
+a:hover { text-decoration: none; }
+
+/* Top bar */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-direction: column; gap: 6px; padding-top: 18px; padding-bottom: 12px; }
+.site-name { font-weight: 600; color: var(--text); text-decoration: none; font-size: 17px; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover, .nav a.here { color: var(--accent); }
+
+main.wrap { padding-top: 36px; padding-bottom: 48px; }
+h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 36px 0 12px; }
+
+/* Home intro */
+.intro { display: flex; gap: 28px; align-items: center; }
+.photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; flex: none; background: var(--accent-soft); }
+.photo-ph { display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 40px; font-weight: 600; }
+.identity { margin: 0; color: var(--muted); }
+.identity + .identity { margin-top: 8px; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+.btn { display: inline-block; padding: 9px 20px; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent); text-decoration: none; font-weight: 500; }
+.btn:hover { background: var(--accent); color: #fff; }
+
+/* Updates list */
+.updates { list-style: none; padding: 0; margin: 0; }
+.updates li { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.updates li:last-child { border-bottom: 1px solid var(--line); }
+.updates .date { flex: none; width: 92px; color: var(--muted); font-size: 15px; padding-top: 1px; }
+
+/* Placeholder marker — remove the class once real text is in */
+.ph { background: #fff7d6; outline: 1px dashed #c9a400; padding: 0 3px; }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer .wrap { padding-top: 16px; padding-bottom: 28px; }
+
+/* Phone */
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .nav { gap: 4px 14px; }
+  h1 { font-size: 26px; }
+  .intro { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .photo { width: 120px; height: 120px; align-self: flex-start; }
+  .updates li { flex-direction: column; gap: 2px; }
+  .updates .date { width: auto; }
+  .cards .card { width: 100%; }
+  .contact-list li { flex-direction: column; gap: 0; }
+}
+
+/* Inner pages */
+h3 { font-size: 17px; margin: 22px 0 8px; color: var(--muted); font-weight: 600; }
+.lead { margin: 0; color: var(--muted); }
+.papers, .links { padding-left: 20px; margin: 0; }
+.papers li { margin: 0 0 14px; }
+.links li { margin: 0 0 6px; }
+.meta { color: var(--muted); font-size: 15px; }
+
+/* Teaching cards (one card per subject) */
+.sub { font-weight: 400; color: var(--muted); font-size: 15px; }
+.cards { display: flex; flex-wrap: wrap; gap: 14px; }
+.card { display: block; width: calc(50% - 7px); padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; text-decoration: none; color: var(--text); }
+a.card:hover { background: var(--accent-soft); }
+.card > span { display: block; }
+.card-title { font-weight: 600; margin-bottom: 2px; }
+.card-link { color: var(--accent); font-size: 15px; margin-top: 6px; }
+.card-soon { color: var(--muted); font-size: 15px; margin-top: 6px; font-style: italic; }
+
+/* Contact list (label + link on one line) */
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list li { display: flex; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.contact-list li:last-child { border-bottom: 1px solid var(--line); }
+.contact-list .label { flex: none; width: 92px; color: var(--muted); font-size: 15px; padding-top: 1px; }
+.contact-list a { word-break: break-all; }
+.cv-line { margin: 14px 0 0; font-weight: 500; }
